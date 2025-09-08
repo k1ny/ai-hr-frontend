@@ -15,6 +15,7 @@ import {
   InputOTPSlot,
 } from "@/shared/ui/input-otp";
 import { Textarea } from "@/shared/ui/textarea";
+import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 
 const defaultFormValues = {
@@ -25,11 +26,18 @@ const defaultFormValues = {
 
 export const IntroductoryForm = () => {
   const form = useForm({ defaultValues: defaultFormValues });
+  const navigate = useNavigate();
   return (
     <Form {...form}>
       <form
         className="flex flex-col min-w-5xl gap-12"
-        onSubmit={form.handleSubmit((data) => console.log(data))}
+        onSubmit={form.handleSubmit((data) => {
+          console.log(data);
+          navigate({
+            to: "/conversation",
+            state: { data },
+          });
+        })}
       >
         <FormField
           control={form.control}
